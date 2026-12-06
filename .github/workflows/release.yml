@@ -44,14 +44,13 @@ jobs:
           dotnet build @buildArgs
 
           New-Item -ItemType Directory -Force -Path "dist" | Out-Null
-          Copy-Item "bin\Release\XivWorldGrouping.dll" "dist\XivWorldGrouping.dll" -Force
 
           $archiveName = if ($env:GITHUB_REF_TYPE -eq "tag") {
             "XivWorldGrouping-$env:GITHUB_REF_NAME.zip"
           } else {
             "XivWorldGrouping-dev.zip"
           }
-          Compress-Archive -Path "dist\XivWorldGrouping.dll" -DestinationPath "dist\$archiveName" -Force
+          Compress-Archive -Path "bin\Release\XivWorldGrouping.dll" -DestinationPath "dist\$archiveName" -Force
           "ARCHIVE_NAME=$archiveName" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Upload Build Artifact
@@ -68,7 +67,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = $env:GITHUB_REF_NAME
-          $assets = @("dist\XivWorldGrouping.dll", "dist\$env:ARCHIVE_NAME")
+          $assets = @("dist\$env:ARCHIVE_NAME")
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag @assets --clobber
