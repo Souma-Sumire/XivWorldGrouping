@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>XivWorldGrouping</AssemblyName>
+    <RootNamespace>XivWorldGrouping</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Souma</Authors>
+    <Company>Souma</Company>
+    <Product>XivWorldGrouping</Product>
+    <Description>FFXIV 跨服界面大区分组 ACT 插件</Description>
+    <Copyright>Copyright © Souma</Copyright>
+    <DebugType>portable</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ActExecutablePath Condition="'$(ActExecutablePath)' == '' and Exists('D:\Github\PostNamazu\Lib\Advanced Combat Tracker.exe')">D:\Github\PostNamazu\Lib\Advanced Combat Tracker.exe</ActExecutablePath>
+    <ActExecutablePath Condition="'$(ActExecutablePath)' == '' and Exists('D:\Github\SoumaDownloader\lib\Advanced Combat Tracker.exe')">D:\Github\SoumaDownloader\lib\Advanced Combat Tracker.exe</ActExecutablePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Advanced Combat Tracker">
+      <HintPath>$(ActExecutablePath)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
